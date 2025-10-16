@@ -1,0 +1,9 @@
+<div>
+  <form (submit)="createCategory($event)">
+    <mat-form-field>
+      <mat-label>Input</mat-label>
+      <input matInput  (input)="onInputChange($event.target.value)"/>
+    </mat-form-field>
+    <button matButton="elevated" type="submit">Basic</button>
+  </form>
+</div>

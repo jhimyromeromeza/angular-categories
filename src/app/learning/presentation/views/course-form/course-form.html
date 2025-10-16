@@ -1,0 +1,23 @@
+<form (submit)="handleSubmit($event)">
+  <mat-form-field>
+    <mat-label>Input</mat-label>
+    <input (input)="title.set($event.target.value)" matInput />
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Textarea</mat-label>
+    <textarea (input)="description.set($any($event.target).value)" matInput></textarea>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Select</mat-label>
+    <mat-select (selectionChange)="categoryId.set($event.value)">
+      @for (item of store.categories(); track $index) {
+      <mat-option [value]="item.id">
+        {{ item.name }}
+      </mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+  <button matButton="elevated" type="submit">Basic</button>
+</form>
